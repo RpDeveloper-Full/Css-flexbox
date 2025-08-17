@@ -1,0 +1,145 @@
+/* Reset mínimo */
+* { box-sizing: border-box; }
+html,body { margin:0; padding:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; color:#111; background:#f4f6fb; }
+
+/* Variables */
+:root{
+  --accent:#2b6df6;
+  --card:#fff;
+  --muted:#6b7280;
+  --gap:16px;
+}
+
+/* Reutilizable: botón simple */
+.btn{
+  padding:10px 14px;
+  border:0;
+  background:var(--accent);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* HEADER - barra horizontal con flexbox */
+.site-header{
+  display:flex;                /* convierte en flex container (fila por defecto) */
+  align-items:center;          /* centra verticalmente los ítems */
+  justify-content:space-between; /* espacio entre logo y acciones */
+  gap: var(--gap);
+  padding:12px 20px;
+  background:#fff;
+  border-bottom:1px solid #e6e9f2;
+}
+
+/* Logo (flex item) */
+.logo { font-weight:700; font-size:18px; }
+
+/* Nav: grupo de enlaces como flex row con separación */
+.nav{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.nav a { text-decoration:none; color:var(--muted); padding:6px 8px; border-radius:6px; }
+.nav a:hover { background:#f0f4ff; color:#0b3bbf; }
+
+/* Header actions (puede colapsar en pantallas pequeñas) */
+.header-actions { display:flex; align-items:center; gap:8px; }
+
+/* MAIN container padding */
+.container { padding:24px; max-width:1100px; margin:0 auto; }
+
+/* HERO: fila que se vuelve columna en pantallas pequeñas */
+.hero{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+/* Cambiar orden y dirección en pantallas pequeñas */
+@media (max-width:720px){
+  .hero { flex-direction:column; text-align:center; }
+  .hero-image { order:-1; } /* aparece arriba en móvil */
+}
+
+/* Texto hero ocupa más espacio: flex-grow */
+.hero-text { flex:2; }
+.hero-image {
+  flex:1;
+  min-height:140px;
+  background:linear-gradient(180deg,#eef3ff,#dbe8ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+}
+
+/* CARDS: ejemplo de grid con flex-wrap y gap */
+.cards{
+  display:flex;
+  gap:16px;          /* espacio entre items (mejor que margin en muchos casos) */
+  flex-wrap:wrap;    /* permite que las tarjetas salten a la siguiente línea */
+  margin-bottom:20px;
+}
+.card{
+  background:var(--card);
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 6px 16px rgba(20,30,80,0.06);
+  min-width:220px;   /* base para que se mantenga un tamaño mínimo */
+  flex:1 1 220px;    /* flex-grow:1, flex-shrink:1, flex-basis:220px */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-size:18px;
+}
+
+/* FORM-ROW: ejemplo de fila con inputs que crecen y botón que se estira */
+.form-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:24px;
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1 1 180px; /* los campos crecen para ocupar espacio */
+}
+.field input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #dbe1f6;
+  background:#fff;
+}
+
+/* Botón que ocupa el alto del form-row y no se contrae tanto */
+.btn.stretch{
+  align-self:stretch;
+  padding:0 18px;
+  min-height:44px;
+}
+
+/* FOOTER: separar contenido a izquierda y derecha, y apilar en móvil */
+.site-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 24px;
+  margin-top:32px;
+  background:#fff;
+  border-top:1px solid #e6e9f2;
+}
+.footer-links{ display:flex; gap:12px; }
+.footer-links a{ color:var(--muted); text-decoration:none; }
+
+/* DEMO: usamos order para reordenar visualmente (ejemplo ilustrativo) */
+.card:nth-child(1){ order:3; }  /* fuerza el primero a mostrarse más adelante */
+.card:nth-child(2){ order:1; }  /* segundo aparece primero */
